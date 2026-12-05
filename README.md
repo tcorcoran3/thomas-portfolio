@@ -19,7 +19,6 @@ file in `projects/` to `projects/<slug>.html` and edit it.
 Open `index.html` in a browser, or use VS Code's **Live Server** extension.
 
 ## Still to do
-- Replace `YOUR-USERNAME`, the LinkedIn URL, and `your-email@example.com` in the footers.
 - Fill in each project page in `projects/`.
 - Add cover images for projects that don't have one yet (Robotic Arm, ME218A,
   Force Measurement, Ceramics — the ceramics photos are .HEIC, which browsers
