@@ -411,3 +411,7 @@
 .series-time{font:11px 'DM Mono',monospace;letter-spacing:.08em;color:#777;text-transform:uppercase;margin:0 0 10px}
 .series-col .gallery.stack{margin-top:var(--img-gap)}
 @media(max-width:900px){.case-section.series{grid-template-columns:1fr;gap:32px}}
+
+/* GE Vernova SVG logo: transparent wordmark, so no blending or scaling needed */
+.ge-logo.image-logo{padding:0}
+.ge-logo .company-logo-image{mix-blend-mode:normal;transform:none;max-height:none;width:100%;height:auto}
