@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wireless Bicycle Turn Signal — Thomas Corcoran</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+  <script src="../js/main.js" defer></script>
+</head>
+<body data-root="../">
+<header class="site-header">
+  <a class="wordmark" href="../index.html">THOMAS CORCORAN</a>
+  <nav>
+    <a href="../index.html">HOME</a>
+    <a class="active" href="../work.html">WORK</a>
+    <a href="../documents/CorcoranThomas_Resume.pdf" target="_blank" rel="noreferrer">RESUME ↗</a>
+  </nav>
+</header>
+
+<main class="wrap page case-study">
+  <a class="back-link" href="../work.html">← ALL WORK</a>
+  <p class="eyebrow">EE256 · BOARD LEVEL DESIGN</p>
+  <h1>Wireless Bicycle Turn Signal</h1>
+
+  <!-- Final product photos -->
+  <div class="gallery justify case-hero-row">
+    <img src="../images/blinker/PCB_Front_Full.jpg" alt="Assembled front panel with NeoPixel LEDs">
+    <img src="../images/blinker/PCB_Back_Full_w_Modules.jpg" alt="Assembled back panel with Bluetooth, GPS and accelerometer modules">
+  </div>
+
+  <div class="case-meta">
+    <div><p class="eyebrow">TIMELINE</p><p>10 weeks</p></div>
+    <div><p class="eyebrow">PROCESSES</p><p>Schematic Capture · 4-Layer PCB Layout (KiCAD) · SMT Reflow Assembly · Embedded Programming</p></div>
+    <div><p class="eyebrow">MATERIALS</p><p>ATSAMD51 Microcontroller · 13 NeoPixel LEDs · Bluetooth, GPS &amp; Accelerometer Modules · 3.7 V LiPo</p></div>
+  </div>
+
+  <section class="case-section">
+    <p class="eyebrow">01 / PROJECT DESCRIPTION</p>
+    <p>Over the course of 10 weeks, EE256 students were tasked with designing, sourcing, assembling, and programming a printed circuit board (PCB) to perform a function of their choice. I decided to create a PCB for a bike turn signal indicator, which mounts to the back frame of the bicycle seat to let other vehicles know the turning intention of the rider. The minimum requirements of the project are listed below.</p>
+    <div class="split">
+      <div>
+        <h3 class="sub">Required Components</h3>
+        <ul class="bullets">
+          <li>ATSAMD51J19A-AUT microcontroller</li>
+          <li>Oscillator circuitry (32,768 Hz)</li>
+          <li>μSD card interface</li>
+          <li>RESET button</li>
+          <li>NeoPixel</li>
+          <li>Red LED for indicating events / conditions</li>
+          <li>Orange LED for indicating battery charging</li>
+          <li>QSPI flash memory (2 MB or greater)</li>
+          <li>Micro-USB interface</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sub">Required Processes</h3>
+        <ul class="bullets">
+          <li>Compatible with SMT reflow processes</li>
+          <li>At least two functional sensors directly attached to the main PCB</li>
+          <li>At least one mode of communication: WiFi, Bluetooth, LoRa radio, CAN bus, Serial (USART / UART), SPI, or I2C</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-section drawings rounded center-captions">
+    <p class="eyebrow">02 / CONCEPT DESIGN</p>
+    <p>I sketched out a few concept indication patterns, narrowing in on a scrolling arrow concept inspired by the blinkers I've seen on Mustangs. The body of the product is designed to fit within a rounded-corner rectangular frame, with an arrow of LEDs in the geometry shown below.</p>
+    <div class="gallery concept-pair">
+      <figure class="idle"><img src="../images/blinker/bikeBlinkerSketch_Idle.jpg" alt="Idle state LED pattern sketch" loading="lazy"><figcaption>Idle State</figcaption></figure>
+      <figure><img src="../images/blinker/bikeBlinkerConceptSketch.jpg" alt="Left and right arrow LED pattern sketches" loading="lazy"><figcaption>Left &amp; Right Arrow Patterns</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="case-section drawings rounded center-captions">
+    <p class="eyebrow">03 / SCHEMATIC</p>
+    <p>The PCB's schematics are shown in Figures 1 and 2. Figure 1 details primarily the back components of the board, including the microprocessor setup, power and filtering, module connection and communication, and SWD abilities.</p>
+    <div class="gallery justify">
+      <figure><img src="../images/blinker/schematicMain.jpg" alt="Back panel schematic" loading="lazy"><figcaption>Figure 1: Back Panel Schematic</figcaption></figure>
+    </div>
+    <p style="margin-top:22px">Figure 2 shows the NeoPixel array on the front of the board. 13 NeoPixel LEDs were daisy-chained together to easily receive logic from the microprocessor. All LEDs were connected to the 3.7 V LiPo battery with a common ground, and each had an associated 0.1 µF bypass capacitor to smooth power-on and power-off transitions. At full capacity and full white brightness, the NeoPixel array was determined to draw 780 mA. However, the product is intended to run each pixel at around 5–10% brightness on red light only, which drops the estimated current draw to 390 mA.</p>
+    <div class="gallery justify">
+      <figure><img src="../images/blinker/schematicLEDs.jpg" alt="Front panel NeoPixel schematic" loading="lazy"><figcaption>Figure 2: Front Panel Schematic</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="case-section center-captions">
+    <p class="eyebrow">04 / PCB LAYOUT</p>
+    <p>Figures 3 and 4 show the placed layout of the components, traces, and vias on the back and front of the board. The board is made up of four layers, reserved from top to bottom for signaling, ground, 3V3 power, and signaling. The microSD card reader, microprocessor, oscillator, flash memory, and SWD port line the middle channel of the board, while the header pin sockets provide placement for the Bluetooth, GPS, and accelerometer modules. The area with no copper in the upper left end of the board gives the Bluetooth module's antenna as little interference as possible. The right side of the board houses all of the power and filtering circuitry, including the micro-USB port, battery JST PH connector, and header pins for the power switch. Both the schematic and layout were created in KiCAD.</p>
+    <div class="gallery justify">
+      <figure><img src="../images/blinker/layoutBack.jpg" alt="Back panel PCB layout" loading="lazy"><figcaption>Figure 3: Back Panel Layout</figcaption></figure>
+      <figure><img src="../images/blinker/layoutBack_3D.jpg" alt="Back panel 3D render" loading="lazy"><figcaption>Back Panel 3D Render</figcaption></figure>
+    </div>
+    <div class="gallery justify">
+      <figure><img src="../images/blinker/layoutFront.jpg" alt="Front panel PCB layout" loading="lazy"><figcaption>Figure 4: Front Panel Layout</figcaption></figure>
+      <figure><img src="../images/blinker/layoutFront_3D.jpg" alt="Front panel 3D render" loading="lazy"><figcaption>Front Panel 3D Render</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="case-section center-captions">
+    <p class="eyebrow">05 / ASSEMBLY</p>
+    <p>After components were selected and sourced, and the board was manufactured and delivered, assembly began. Power and filtering components were placed using solder paste and a stencil, reflowed in an oven, and their connections checked with a multimeter and oscilloscope. Once all sections were working as expected, the remaining components on the back of the board were placed and reflowed to complete the back panel. Solder bridges were fixed, and pads were measured with power connected to ensure correct functionality. The board was then flipped over, and all the NeoPixel LEDs and their bypass capacitors were placed and reflowed. Finally, the Bluetooth, GPS, and accelerometer modules and a power switch were hand-soldered into the header pin sockets.</p>
+    <div class="gallery justify">
+      <figure><img src="../images/blinker/PCB_Back_Empty.jpg" alt="Bare back panel" loading="lazy"><figcaption>Bare back panel</figcaption></figure>
+      <figure><img src="../images/blinker/PCB_Front_Empty.jpg" alt="Bare front panel" loading="lazy"><figcaption>Bare front panel</figcaption></figure>
+    </div>
+    <div class="gallery justify">
+      <figure><img src="../images/blinker/PCB_Back_Full.jpg" alt="Reflowed back panel" loading="lazy"><figcaption>Figure 5: Assembled back panel</figcaption></figure>
+      <figure><img src="../images/blinker/PCB_Front_Full.jpg" alt="Reflowed front panel with NeoPixels" loading="lazy"><figcaption>Figure 6: Assembled front panel</figcaption></figure>
+      <figure><img src="../images/blinker/PCB_Back_Full_w_Modules.jpg" alt="Back panel with modules and power switch" loading="lazy"><figcaption>Modules &amp; power switch hand-soldered</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="case-section center-captions">
+    <p class="eyebrow">06 / FINAL PRODUCT</p>
+    <p>The fully assembled and programmed PCB starts in a fully lit idle state and connects to the user's phone via Bluetooth. From the phone, the rider can press a left or right arrow button to switch into the left or right state, starting the signaling pattern. At all times, the GPS module and accelerometer collect and write data to the microSD card, which can be removed and read after the ride. A housing for the PCB and a mount for the bike are in progress.</p>
+    <div class="gallery justify" data-max-h="520">
+      <figure><img src="../images/blinker/workingBoard.gif" alt="Turn signal running its arrow pattern" loading="lazy"><figcaption>Figure 7: Functional product</figcaption></figure>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer wrap"><span>© 2026 THOMAS CORCORAN</span><div><a href="../work.html">ALL WORK ↗</a><a href="mailto:tcorc@alumni.stanford.edu">EMAIL ↗</a></div></footer>
+</body>
+</html>

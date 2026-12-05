@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Longboard Trucks — Thomas Corcoran</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+  <script src="../js/main.js" defer></script>
+</head>
+<body data-root="../">
+<header class="site-header">
+  <a class="wordmark" href="../index.html">THOMAS CORCORAN</a>
+  <nav>
+    <a href="../index.html">HOME</a>
+    <a class="active" href="../work.html">WORK</a>
+    <a href="../documents/CorcoranThomas_Resume.pdf" target="_blank" rel="noreferrer">RESUME ↗</a>
+  </nav>
+</header>
+
+<main class="wrap page case-study">
+  <a class="back-link" href="../work.html">← ALL WORK</a>
+  <p class="eyebrow">ME203 · DESIGN AND MANUFACTURING</p>
+  <h1>Longboard Trucks</h1>
+  <div class="case-hero-grid count-1">
+    <img src="../images/longboard/cdb45b4f9dcbb50e44eaaa0869b96e78.jpg" alt="Finished longboard with custom trucks">
+  </div>
+
+  <div class="case-meta">
+    <div><p class="eyebrow">TIMELINE</p><p>7 weeks</p></div>
+    <div><p class="eyebrow">PROCESSES</p><p>Manual Milling · Turning · Sand Casting · Woodworking</p></div>
+    <div><p class="eyebrow">MATERIALS</p><p>6061-T6 Aluminum · A356 Aluminum · 1144 Carbon Steel · Birch Plywood</p></div>
+  </div>
+
+  <section class="case-section">
+    <p class="eyebrow">01 / PROJECT DESCRIPTION</p>
+    <p>For the course project in ME203 – Design and Manufacturing, I designed and built a longboard. It's composed of two cast aluminum hangers, two steel axles, two milled aluminum baseplates, two turned steel kingpins, and a laminated birch plywood deck.</p>
+  </section>
+
+  <!-- 02 -->
+  <section class="case-section">
+    <p class="eyebrow">02 / CONCEPT GENERATION</p>
+    <p>Many components of skateboard and longboard trucks have standardized geometries, such as axle diameter, bearing size, minimum hanger length, and pivot cup size, so much of my reference was found and taken from these standards.</p>
+    <div class="gallery cols-2 fit">
+      <img src="../images/longboard/8966ddb69f3aa124dfbce0cfe94819b5.jpg" alt="Concept sketch" loading="lazy">
+      <img src="../images/longboard/53271315e30d87e9bdbe2009efa3490c.jpg" alt="Concept sketch" loading="lazy">
+      <img src="../images/longboard/3b08a0c86a572c6856861665dee4a94e.jpg" alt="Concept sketch" loading="lazy">
+      <img src="../images/longboard/cd764ae3d7398b8caff240cae5df675d.jpg" alt="Concept sketch" loading="lazy">
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="case-section">
+    <p class="eyebrow">03 / FBD ANALYSIS &amp; MATERIAL SELECTION</p>
+    <div class="spec-grid">
+      <div class="spec-card">
+        <h3>Baseplate</h3>
+        <p>The baseplate needed to be an easily machinable metal that could withstand two main forces: the shear force from the kingpin and the compression force from the hanger's pivot point. The main standards that drive this component's geometry are the mounting hole positions, the pivot cup diameter, the baseplate angle, and the maximum main body thickness. 6061-T6 aluminum was a suitable choice given its machinability, a factor of safety well over 1.5 for the geometry, and its prevalence in the PRL scrap room.</p>
+        <p class="spec-result">6061-T6 Aluminum</p>
+      </div>
+      <div class="spec-card">
+        <h3>Hanger</h3>
+        <p>I modeled the hanger as a simple cylindrical beam undergoing 3-point bending from the weight of a rider. Since I planned to sand cast this piece due to its complex geometry, I used the material properties of aluminum 365 to determine an optimal hanger radius. The radius was constrained to be larger than the 4 mm axle radius and smaller than the wheel's inner radius of around 25 mm. After considering force and geometric tradeoffs, I chose a hanger radius of 8.5 mm, which resulted in a factor of safety well above 1.5.</p>
+        <p class="spec-result">Cast Aluminum · r = 8.5 mm</p>
+      </div>
+      <div class="spec-card">
+        <h3>Axle</h3>
+        <p>The axle was modeled as a simple cylindrical rod experiencing bending and shear from the wheel reaction forces. Bending was the dominant failure mode, and the axle diameter was constrained to 8 mm to fit standard bearings. The minimum yield strength required for a 1.5 factor of safety was about 85 MPa. 1144 carbon steel met that requirement and was easily machinable, accessible, and light enough.</p>
+        <p class="spec-result">1144 Carbon Steel · Ø 8 mm</p>
+      </div>
+      <div class="spec-card">
+        <h3>Kingpin</h3>
+        <p>The kingpin was also modeled as a cylindrical rod, primarily undergoing shear. Its diameter is standardized to 3/8", so the same process as the axle was used to pick a suitable material. 1144 carbon steel was chosen for this component as well due to its high strength and easy machinability.</p>
+        <p class="spec-result">1144 Carbon Steel · Ø 3/8"</p>
+      </div>
+    </div>
+    <div class="gallery cols-2 fit">
+      <img src="../images/longboard/7b8f3c477074b2a0ddb0d0b6550c9346.jpg" alt="Free body diagram and calculations" loading="lazy">
+      <img src="../images/longboard/43a11545a665cd1c38f89a22e5f41c49.jpg" alt="Free body diagram and calculations" loading="lazy">
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="case-section drawings">
+    <p class="eyebrow">04 / OPERATIONS SEQUENCES</p>
+    <p>Dimensions were determined from the geometric analysis and final CAD model, with all tolerances specified within 0.02" due to the resolution of my own manual milling.</p>
+
+    <h3 class="sub">Baseplate — Milling</h3>
+    <div class="gallery justify">
+      <figure><img src="../images/longboard/db85e4f2db64a00f9c2c1016dd0142fb.jpg" alt="Baseplate operation 1" loading="lazy"><figcaption>1. Size stock and side height profile</figcaption></figure>
+      <figure><img src="../images/longboard/ca88bc78a574d26e50ffccb039584a01.jpg" alt="Baseplate operation 2" loading="lazy"><figcaption>2. Create kingpin plane and drill kingpin through hole</figcaption></figure>
+      <figure><img src="../images/longboard/80f44c6fe159ed080ca3e2555f0f6af7.jpg" alt="Baseplate operation 3" loading="lazy"><figcaption>3. Create pivot cup plane and drill pivot cup cavity</figcaption></figure>
+    </div>
+    <div class="gallery justify match-above">
+      <figure><img src="../images/longboard/c3e14dfb3dd087e727918643e8bd4ad7.jpg" alt="Baseplate operation 4" loading="lazy"><figcaption>4. Mill kingpin compression cavity</figcaption></figure>
+      <figure><img src="../images/longboard/3ceb085197f806eba80dfd64ef2dcb37.jpg" alt="Baseplate operation 5" loading="lazy"><figcaption>5. Mill side to create mounting extrusions and drill mounting holes</figcaption></figure>
+    </div>
+
+    <h3 class="sub">Hanger — Casting &amp; Milling</h3>
+    <div class="gallery justify">
+      <figure><img src="../images/longboard/eae6abb24536884948e00d20ff161fac.jpg" alt="Hanger operation 1" loading="lazy"><figcaption>1. 3D print hanger pattern and create fixed board with gate &amp; runner</figcaption></figure>
+      <figure><img src="../images/longboard/d00d2676bbb0d148d09a24d624d85487.jpg" alt="Hanger operation 2" loading="lazy"><figcaption>2. Ram up sand cast and place steel axle rod within the cast</figcaption></figure>
+    </div>
+    <div class="gallery justify">
+      <figure><img src="../images/longboard/d9a9b84e98574dd10d64902c2b195288.jpg" alt="Hanger operation 3" loading="lazy"><figcaption>3. Pour aluminum into mold, cut away gate &amp; runner, and file</figcaption></figure>
+      <figure><img src="../images/longboard/db1ff1ba6379e2322f94ba6512c83972.jpg" alt="Hanger operation 4" loading="lazy"><figcaption>4. Mill kingpin through hole &amp; bushing counterbores</figcaption></figure>
+    </div>
+
+    <div class="split">
+      <div>
+        <h3 class="sub">Axle — Turning</h3>
+        <div class="gallery fit-one">
+          <img src="../images/longboard/255c00a7bcfd254411a846aa857e69d4.jpg" alt="Axle turning operations" loading="lazy">
+        </div>
+      </div>
+      <div>
+        <h3 class="sub">Kingpin — Turning</h3>
+        <div class="gallery fit-one">
+          <img src="../images/longboard/cf6ce8bde8c8acb616ae4e4c8a68dc14.jpg" alt="Kingpin turning operations" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="case-section">
+    <p class="eyebrow">05 / CAD</p>
+    <div class="gallery justify">
+      <figure><img src="../images/longboard/5983a3d64c464eda44a1b1e8389fcff5.jpg" alt="Truck iso view 1" loading="lazy"><figcaption>Truck Iso View 1</figcaption></figure>
+      <figure><img src="../images/longboard/98b9ca198a5670320447a545a274b3fc.jpg" alt="Truck iso view 2" loading="lazy"><figcaption>Truck Iso View 2</figcaption></figure>
+      <figure><img src="../images/longboard/5a61b477aab877aa8e03afd21d1620c5.jpg" alt="Truck side view" loading="lazy"><figcaption>Truck Side View</figcaption></figure>
+    </div>
+    <div class="gallery justify">
+      <figure><img src="../images/longboard/0f124a73782b2cbd0e713a853be8d087.jpg" alt="Truck front view" loading="lazy"><figcaption>Truck Front View</figcaption></figure>
+      <figure><img src="../images/longboard/7fd43b8819c1fed8021fd349390e63f9.jpg" alt="Truck top view" loading="lazy"><figcaption>Truck Top View</figcaption></figure>
+    </div>
+    <div class="gallery justify">
+      <figure><img src="../images/longboard/ba9ad1ec73c2d956cbeb19b8c94c9761.jpg" alt="Longboard assembly iso view" loading="lazy"><figcaption>Longboard Assembly Iso View</figcaption></figure>
+      <figure><img src="../images/longboard/061760c1d4ee9cb0c763f3630e714f75.jpg" alt="Longboard assembly top view" loading="lazy"><figcaption>Longboard Assembly Top View</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="case-section">
+    <p class="eyebrow">06 / BILL OF MATERIALS</p>
+    <div class="table-wrap">
+      <table class="bom">
+        <thead><tr><th>Material / Device</th><th>Purpose</th><th>Qty</th><th>Supplier</th><th>Dimensions</th><th class="num">Unit Cost</th><th class="num">Cost</th></tr></thead>
+        <tbody>
+          <tr><td>6061-T6 Aluminum</td><td>Baseplate material</td><td>1</td><td>McMaster</td><td>2" × 2.25" × 6"</td><td class="num">$35.93</td><td class="num">Scrap</td></tr>
+          <tr><td>1144 Carbon Steel Rod</td><td>Kingpin material</td><td>0.5</td><td>McMaster</td><td>5/8" dia., 12" length</td><td class="num">$8.30</td><td class="num">$4.15</td></tr>
+          <tr><td>1144 Carbon Steel Rod</td><td>Axle material</td><td>0.56</td><td>McMaster</td><td>8 mm dia., 36" length</td><td class="num">$16.67</td><td class="num">$9.26</td></tr>
+          <tr><td>A356 Aluminum</td><td>Hanger material</td><td>1.24</td><td>PRL</td><td>0.62 lb per cast</td><td class="num">$3.50</td><td class="num">$4.34</td></tr>
+          <tr><td>M5 Socket Head Cap Screw</td><td>Baseplate mounting</td><td>4</td><td>McMaster</td><td>M5-0.80, 25 mm L</td><td class="num">$0.31</td><td class="num">$1.22</td></tr>
+          <tr><td>M5 Locknuts</td><td>Baseplate mounting</td><td>4</td><td>McMaster</td><td>M5-0.80</td><td class="num">$1.23</td><td class="num">$4.92</td></tr>
+          <tr><td>5 mm ID Pivot Cup</td><td>Hanger rotation within baseplate</td><td>1</td><td>Amazon</td><td>5 mm ID, 12 mm depth</td><td class="num">$8.49</td><td class="num">$8.49</td></tr>
+          <tr><td>Large Cupped Washers (Barrel)</td><td>Bushing positioning</td><td>2</td><td>—</td><td>23 mm ID</td><td class="num">—</td><td class="num">—</td></tr>
+          <tr><td>Small Cupped Washers (Cone)</td><td>Bushing positioning</td><td>2</td><td>—</td><td>20 mm ID</td><td class="num">—</td><td class="num">—</td></tr>
+          <tr><td>Barrel Bushing</td><td>Hanger dampening</td><td>1</td><td>—</td><td>23 mm OD, 10 mm ID, 16 mm H</td><td class="num">—</td><td class="num">—</td></tr>
+          <tr><td>Cone Bushing</td><td>Hanger dampening</td><td>1</td><td>—</td><td>23 / 20 mm OD, 11 mm H</td><td class="num">—</td><td class="num">—</td></tr>
+          <tr><td>3/8" Locknut</td><td>Kingpin tensioning</td><td>1</td><td>McMaster</td><td>3/8"-24</td><td class="num">$0.39</td><td class="num">$0.39</td></tr>
+          <tr><td>8 mm ID Longboard Bearings</td><td>Smooth wheel rotation</td><td>4</td><td>Owned</td><td>8 mm ID</td><td class="num">$0.00</td><td class="num">$0.00</td></tr>
+          <tr><td>80 mm Longboard Wheels</td><td>Wheels</td><td>2</td><td>Owned</td><td>80 mm OD</td><td class="num">$0.00</td><td class="num">$0.00</td></tr>
+          <tr><td>M8 Locknuts</td><td>Clamp wheels to axle</td><td>2</td><td>McMaster</td><td>M8-1.25</td><td class="num">$0.22</td><td class="num">$0.45</td></tr>
+          <tr><td>Birch Plywood</td><td>Deck material</td><td>2</td><td>Home Depot</td><td>24" × 48" × 1/4"</td><td class="num">$16.82</td><td class="num">$33.64</td></tr>
+          <tr><td>Grip Tape</td><td>Deck grip</td><td>1</td><td>Amazon</td><td>44" × 10"</td><td class="num">$10.95</td><td class="num">$10.95</td></tr>
+          <tr><td>Shipping</td><td>—</td><td>—</td><td>—</td><td>—</td><td class="num">—</td><td class="num">$23.29</td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="6">Total Cost</td><td class="num">$101.10</td></tr></tfoot>
+      </table>
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section class="case-section">
+    <p class="eyebrow">07 / MANUFACTURING</p>
+
+    <h3 class="sub">Baseplate — Milling</h3>
+    <p>Stock material was cut and faced down to the maximum length in each dimension, and the initial height profiles were milled down to prepare for the creation of the angled faces.</p>
+    <div class="gallery cols-3">
+      <img src="../images/longboard/b6fb8d26fffd3edc9c69388b8e9ed3be.jpg" alt="Baseplate stock milling" loading="lazy">
+      <img src="../images/longboard/77bb1bfdb8bd43f13b8be1f65c4a5061.jpg" alt="Baseplate stock milling" loading="lazy">
+      <img src="../images/longboard/fc14e708d7f40a6cdf02d46ac103ae69.jpg" alt="Baseplate stock milling" loading="lazy">
+    </div>
+    <p>The piece was set up with a 45° angle block and clamped to the mill in order to face the angled planes for hanger–kingpin perpendicularity.</p>
+    <div class="gallery cols-3">
+      <img src="../images/longboard/daf137341dc9b8ae4e9d792adc86b013.jpg" alt="Angled plane setup" loading="lazy">
+      <img src="../images/longboard/52d687e4d2c983422e45fc8679289f96.jpg" alt="Angled plane setup" loading="lazy">
+      <img src="../images/longboard/e535daec723aaf49d7c06293967db2dc.jpg" alt="Angled plane setup" loading="lazy">
+    </div>
+    <p>The center of each angled plane was found and calibrated in the mill with an edge finder, allowing the pivot cup hole and the kingpin through hole to be drilled in their center positions.</p>
+    <div class="gallery cols-3">
+      <img src="../images/longboard/abe8a6b782b755e314082b06d02c6a97.jpg" alt="Edge finding and drilling" loading="lazy">
+      <img src="../images/longboard/f7afcf31269ac042087049e4cebb45c9.jpg" alt="Edge finding and drilling" loading="lazy">
+      <img src="../images/longboard/4abd26875f0e1f11abf5ede4ade97fb1.jpg" alt="Edge finding and drilling" loading="lazy">
+    </div>
+    <p>Then the kingpin bolt face was milled, along with the two side channels, with the piece's side facing the end mill.</p>
+    <div class="gallery cols-3">
+      <img src="../images/longboard/2decd694d8d2aeff23f47f08e69e0fa8.jpg" alt="Kingpin face and side channels" loading="lazy">
+      <img src="../images/longboard/3c3e639d43796bf335337160e6f89a17.jpg" alt="Kingpin face and side channels" loading="lazy">
+      <img src="../images/longboard/2227d8511751dacec3fb2cd1ed511f4a.jpg" alt="Kingpin face and side channels" loading="lazy">
+    </div>
+    <p>With the piece set up base-side up, the mounting hole positions were found using coordinates calibrated with an edge finder, dimpled with a spotting drill, and drilled through.</p>
+    <div class="gallery cols-5">
+      <img src="../images/longboard/6fecbdf5788036d0fd53d274debf4c81.jpg" alt="Mounting holes" loading="lazy">
+      <img src="../images/longboard/c7f147dc5439778123061d3606cca629.jpg" alt="Mounting holes" loading="lazy">
+      <img src="../images/longboard/53d49b3b1967070f229977780b154814.jpg" alt="Mounting holes" loading="lazy">
+      <img src="../images/longboard/65ed3e20be1cb857d2305f9c9f41b3bf.jpg" alt="Mounting holes" loading="lazy">
+      <img src="../images/longboard/967b78f2c4a315d9a6dadce495925c7c.jpg" alt="Finished baseplate" loading="lazy">
+    </div>
+
+    <h3 class="sub">Hanger &amp; Axle — Casting &amp; Milling</h3>
+    <p>A model of the hanger and axle was printed in PLA, sanded to remove layer lines and abnormalities, and attached to a fixed pattern board with dowels. This pattern was used to ram up for sand casting in the PRL foundry with 365 aluminum.</p>
+    <div class="gallery cols-3">
+      <img src="../images/longboard/4cff2960cf42bbc71e1de6965eceb895.jpg" alt="Hanger pattern" loading="lazy">
+      <img src="../images/longboard/1cd79a644b345c79b13fb60ff44dd143.jpg" alt="Sand casting" loading="lazy">
+      <img src="../images/longboard/2994760cb69deb66c0d891307e18b6b1.jpg" alt="Sand casting" loading="lazy">
+    </div>
+    <p>The steel axle was prepped for inlay casting by being turned on a lathe. The ends of the axle were turned down 0.02" to ensure a clearance fit with the bearings, and evenly spaced notches were cut into the shaft to allow the poured aluminum to fuse with the steel.</p>
+    <p>After casting, the hanger was roughly filed and strap-clamped to the mill for post-processing. The through hole for the kingpin was drilled, followed by the counterbore for the bushings.</p>
+    <div class="gallery cols-4">
+      <img src="../images/longboard/59d4de022ee74f7b8aa574ddc41afee0.jpg" alt="Hanger post-processing" loading="lazy">
+      <img src="../images/longboard/2a12ec2e68f21fcfc920e56764517087.jpg" alt="Hanger post-processing" loading="lazy">
+      <img src="../images/longboard/d62767a177f7e69835dd17c6ae30574e.jpg" alt="Hanger post-processing" loading="lazy">
+      <img src="../images/longboard/4078fd7222d5931382a6919ad200cab8.jpg" alt="Hanger post-processing" loading="lazy">
+    </div>
+    <p>In a vertical setup, the end of each axle was threaded to M8 × 1.25 to interface with the wheel bearings. All these steps were done for each of the two hangers, which were then sanded to about 240 grit and polished.</p>
+    <div class="gallery cols-4">
+      <img src="../images/longboard/ae8ffe39d1d438890669144afeae30f6.jpg" alt="Threading and polishing" loading="lazy">
+      <img src="../images/longboard/4b93558c899688dec5c9d6a12172859b.jpg" alt="Threading and polishing" loading="lazy">
+      <img src="../images/longboard/303031bb7c1905621e75e7d14a21ab8d.jpg" alt="Threading and polishing" loading="lazy">
+      <img src="../images/longboard/1ff0e66babad9609880ac5d710fedc9e.jpg" alt="Finished hanger" loading="lazy">
+    </div>
+
+    <h3 class="sub">Kingpin — Turning</h3>
+    <p>Each kingpin started from 5/8" carbon steel stock. The stock was faced and turned down to 3/8" over a length of 80 mm. The end of the turned section was threaded with an external die to 3/8"-24 and parted from the rest of the stock. To make the hex head, the piece was clamped vertically in the mill with a hex collet, and 0.03" was faced off each of the six faces.</p>
+    <div class="gallery cols-4">
+      <img src="../images/longboard/997b103058b2310fc29b5f2f131e5415.jpg" alt="Kingpin turning" loading="lazy">
+      <img src="../images/longboard/8ef49b74dac2ff14ca6905d1b1232135.jpg" alt="Kingpin turning" loading="lazy">
+      <img src="../images/longboard/b48b176ed539ef3a727e09203bdb4f8f.jpg" alt="Kingpin hex" loading="lazy">
+      <img src="../images/longboard/d338198e312742ee874ba0465c48a84b.jpg" alt="Finished kingpin" loading="lazy">
+    </div>
+
+    <h3 class="sub">Deck — Woodworking</h3>
+    <p>Starting from 1/4" birch plywood, I used a table saw to cut three 10" × 42" boards. These were glued together and clamped down the middle of their length to give the deck a concave shape. After 24 hours, the boards were unclamped, traced, cut, and sanded to the final board pattern. The baseplate mounting holes were measured and drilled on a drill press, and the drop-through cavities were drilled, chiseled, and sanded until they fit the baseplates well. Grip tape, a deck design, and a polyurethane coating were applied before final assembly.</p>
+    <div class="gallery justify">
+      <img src="../images/longboard/0a159a9941a8ccb533199b8a31cbbece.jpg" alt="Clamping the laminated deck" loading="lazy">
+      <img src="../images/longboard/dd4913c0d1bd19e628103491ab183f1f.jpg" alt="Chiseling the drop-through cavity" loading="lazy">
+      <img src="../images/longboard/48ca47778dbdb10cbc7f692a5f49b823.jpg" alt="Deck with grip tape" loading="lazy">
+      <img class="crop-3x4" data-ratio="0.75" src="../images/longboard/a439a2884471feef1d0ae4d5120c7984.gif" alt="Testing the deck flex by standing on it" loading="lazy">
+    </div>
+    <div class="gallery justify">
+      <img src="../images/longboard/a25616f267693759069724593315f30b.jpg" alt="Fitting the trucks to the deck" loading="lazy">
+      <img src="../images/longboard/80990997d5bbd327ecdbb888700f1f7a.jpg" alt="Painted wave deck design" loading="lazy">
+      <img src="../images/longboard/f0f4b50d0622a10b80ea39e3a05b9872.jpg" alt="Cut deck shape" loading="lazy">
+    </div>
+  </section>
+
+  <!-- 07 -->
+  <section class="case-section">
+    <p class="eyebrow">08 / ASSEMBLY</p>
+    <div class="gallery justify">
+      <img src="../images/longboard/09b6cf54b88c0bc8ffd3cee9dc26bada.jpg" alt="Assembly" loading="lazy">
+      <img src="../images/longboard/a4dd80587ef268070599be4f9abe7a3c.jpg" alt="Assembly" loading="lazy">
+      <img src="../images/longboard/fde4f9db60264dd0f7953e283f8d504f.jpg" alt="Assembly" loading="lazy">
+      <img src="../images/longboard/2d2fd3541027089eb76d21a1d5147997.jpg" alt="Assembly" loading="lazy">
+    </div>
+  </section>
+
+  <!-- 08 -->
+  <section class="case-section">
+    <p class="eyebrow">09 / FINAL PRODUCT</p>
+    <div class="gallery justify">
+      <img class="crop-bars" data-ratio="0.56" src="../images/ME203_%20Design%20and%20Manufacturing/Pictures/Assembly/firstRide.gif" alt="First ride on the finished longboard" loading="lazy">
+      <img src="../images/longboard/cdb45b4f9dcbb50e44eaaa0869b96e78.jpg" alt="Finished longboard" loading="lazy">
+    </div>
+    <div class="gallery justify">
+      <img src="../images/longboard/abd7723019311889b7f0ea256cc4aeaa.jpg" alt="Finished longboard" loading="lazy">
+      <img src="../images/longboard/9f2b0f7ba07cba18759538d4cde092b6.jpg" alt="Finished longboard" loading="lazy">
+      <img src="../images/longboard/2f5ed414797ccc699bce169ae18b9a4a.jpg" alt="Finished longboard" loading="lazy">
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer wrap"><span>© 2026 THOMAS CORCORAN</span><div><a href="../work.html">ALL WORK ↗</a><a href="mailto:tcorc@alumni.stanford.edu">EMAIL ↗</a></div></footer>
+</body>
+</html>

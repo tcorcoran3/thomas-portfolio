@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Robotic Arm — Thomas Corcoran</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+  <script src="../js/main.js" defer></script>
+</head>
+<body data-root="../">
+<header class="site-header">
+  <a class="wordmark" href="../index.html">THOMAS CORCORAN</a>
+  <nav>
+    <a href="../index.html">HOME</a>
+    <a class="active" href="../work.html">WORK</a>
+    <a href="../documents/CorcoranThomas_Resume.pdf" target="_blank" rel="noreferrer">RESUME ↗</a>
+  </nav>
+</header>
+
+<main class="wrap page case-study">
+  <a class="back-link" href="../work.html">← ALL WORK</a>
+  <p class="eyebrow">VIRGINIA TECH · SENIOR DESIGN</p>
+  <h1>Robotic Arm</h1>
+
+  <!-- Final product photos -->
+  <div class="gallery justify case-hero-row" data-max-h="560">
+    <img src="../images/robotic-arm/ba6c514c118f056b45ff0b2cd6c0c934.jpg" alt="Robotic arm mounted on the quadruped">
+    <img src="../images/robotic-arm/8a086d609179bf649069ebbd1cc06ae3.jpg" alt="Quadruped standing with the robotic arm mounted on its back">
+  </div>
+
+  <div class="case-meta">
+    <div><p class="eyebrow">TIMELINE</p><p>7 months</p></div>
+    <div><p class="eyebrow">PROCESSES</p><p>Kinematic &amp; Dynamic Analysis · CAD &amp; FEA · 3D Printing · Machining · Arduino &amp; Python Controls</p></div>
+    <div><p class="eyebrow">MATERIALS</p><p>ABS Pro Filament · Aluminum Joint Shafts · Dynamixel Smart Servos · 12 V LiPo</p></div>
+  </div>
+
+  <section class="case-section">
+    <p class="eyebrow">01 / PROJECT DESCRIPTION</p>
+    <p>The Hybrid Dynamic Systems and Robotic Locomotion (HDSRL) Lab at Virginia Tech proposed a senior design project to design, manufacture, test, and document a dexterous robotic arm as the first step toward future research in collaborative quadrupedal loco-manipulation. Throughout the 2022–2023 academic year, I led a team of seven mechanical engineering and robotics students to create a robotic arm that met the research lab's needs and specifications with an overall budget of $4,000.</p>
+  </section>
+
+  <section class="case-section drawings rounded">
+    <p class="eyebrow">02 / DESIGN CONCEPTUALIZATION</p>
+    <p>The project started with several rounds of brainstorming, design conceptualization, dimensional analysis, and research into related existing products and technologies until a final feature combination was selected.</p>
+    <div class="gallery justify">
+      <img src="../images/robotic-arm/1c2c341a5b8b21b67197eb1475d28b4e.jpg" alt="Arm concept sketches" loading="lazy">
+      <img src="../images/robotic-arm/1774bd982bca548f427819dceda50a7c.jpg" alt="Component concept sketches" loading="lazy">
+      <img src="../images/robotic-arm/e84f7839b404dc7fb55b41e4ff0e19a8.jpg" alt="Link geometry sketches" loading="lazy">
+      <img src="../images/robotic-arm/d3ea0f34f7529ab9997eb50796b8abf5.jpg" alt="Dimensioned link sketches" loading="lazy">
+    </div>
+    <p style="margin-top:22px">Prototypes were created to validate several design choices and to get familiar with the geometry and real-life factors that wouldn't be obvious in simulation or CAD.</p>
+    <div class="gallery justify" data-max-h="380">
+      <img src="../images/robotic-arm/fbd6c06622d4453e134716908a3b337c.jpg" alt="Early link CAD" loading="lazy">
+      <img class="photo" src="../images/robotic-arm/91a66a7394ee4d9fcde90b6e01324779.jpg" alt="Laser-cut link prototypes" loading="lazy">
+    </div>
+  </section>
+
+  <section class="case-section">
+    <p class="eyebrow">03 / DESIGN REVIEWS &amp; PLANNING</p>
+    <p>Throughout the design process, the team met to discuss obstacles in the CAD, analysis, and early manufacturing phases. At every meeting, I hosted design reviews where all necessary redesigns were presented and debated. Whiteboard calendars were drawn out at the beginning of every week to keep team members up to date on upcoming deadlines, deliverables, individual and team tasks, and updates.</p>
+    <div class="gallery justify">
+      <img src="../images/robotic-arm/33b13214091f30bd8b7a5be3999b721c.jpg" alt="Whiteboard CAD changes list" loading="lazy">
+      <img src="../images/robotic-arm/532d7ebc757038be9aac3645cdb2fd71.jpg" alt="Whiteboard software plan" loading="lazy">
+    </div>
+    <div class="gallery justify">
+      <img src="../images/robotic-arm/a6263e72068e5dc0d6f3468a709a1ca8.jpg" alt="Whiteboard joint cross-section sketch" loading="lazy">
+      <img src="../images/robotic-arm/c2dec04fb2e9e5464133b0776b8e78b6.jpg" alt="Whiteboard design review sketches" loading="lazy">
+    </div>
+  </section>
+
+  <section class="case-section">
+    <p class="eyebrow">04 / MANUFACTURING &amp; ASSEMBLY</p>
+    <p>The final arm design consisted of seven main components, all 3D printed in ABS Pro filament to meet the quadruped's 5 kg weight constraint.</p>
+    <p>Manufacturing and assembly was a completely iterative process that required nearly every component to be redesigned, reprinted, and reanalyzed to perform as intended. The gear trains were printed on a Stratasys F120 for fine tolerancing, while the main components were printed on a Qidi X-Plus to minimize project costs, since those parts did not require as much manufacturing precision.</p>
+    <p>The arm is powered by a 12 V rechargeable LiPo battery strapped to the quadruped's back during operation. Motors were daisy-chained together in sets of three, with each set connecting to the Arduino controller on the arm's baseplate. All wiring was fed through the bottom of the base, which also featured a face-mount crossed roller bearing that lets the arm smoothly rotate 360 degrees.</p>
+    <div class="gallery justify">
+      <img src="../images/robotic-arm/50fb1d317144d7bb2eba67bc61779c06.jpg" alt="Printed baseplate" loading="lazy">
+      <img src="../images/robotic-arm/a787c50a61ec3d310c7e199073953e0a.jpg" alt="Baseplate with wiring and crossed roller bearing" loading="lazy">
+      <img src="../images/robotic-arm/fc396ab92e517214fe34c4e6609ac4c8.jpg" alt="Assembled link" loading="lazy">
+    </div>
+    <div class="gallery justify">
+      <img src="../images/robotic-arm/9067ea93662f901303de2d0d35c0aff0.jpg" alt="Printed arm components" loading="lazy">
+      <img src="../images/robotic-arm/7e3fade023da77a9505e688f9a2e6318.jpg" alt="Link prototype and printed link" loading="lazy">
+      <img src="../images/robotic-arm/52b500d0d48f2c35dcca1ee540250472.jpg" alt="Printed herringbone gear with aluminum hub" loading="lazy">
+    </div>
+  </section>
+
+  <section class="case-section">
+    <p class="eyebrow">05 / ACTUATION &amp; GEAR TRAINS</p>
+    <p>Six Dynamixel smart servo motors were selected as the arm joints, each communicating with the Arduino and a Python GUI. Motors were selected based on the joint torque requirements the team determined through kinematic and dynamic analysis in MATLAB and Simulink. The specified motor torques were then amplified with a gear train at each arm joint.</p>
+    <p>Complete herringbone gear trains were printed and installed in the links to satisfy the torque requirements at each joint. Herringbone gears were used primarily to minimize backlash, which is a major concern for a serial robotic manipulator's pose accuracy and repeatability. Additive gear manufacturing proved to be an unexpectedly large obstacle that took several design iterations and manufacturing attempts to get right.</p>
+    <div class="gallery justify">
+      <img src="../images/robotic-arm/9fdea24a641bcd79fe3612f9e9f0445c.jpg" alt="Dynamixel servo with printed hub" loading="lazy">
+      <img src="../images/robotic-arm/2dbb16355e3f3ef1749270ef7118d546.jpg" alt="Herringbone pinion on a Dynamixel servo" loading="lazy">
+      <img src="../images/robotic-arm/f4a19d57217fc099e3987e0031698b53.jpg" alt="Herringbone gear train installed in a link" loading="lazy">
+      <video data-ratio="0.5625" style="aspect-ratio:1080/1920" src="../images/Robotic%20Arm/Link%20B%20Gears%20Moving.MOV" autoplay muted loop playsinline aria-label="Link B gear train moving"></video>
+    </div>
+  </section>
+
+  <section class="case-section">
+    <p class="eyebrow">06 / COMPONENT TESTING</p>
+    <p>Each arm component was built and tested independently before the complete assembly was joined. Every component was connected using aluminum joint shafts pressed through shaft collars and held in place with set screws. One of the largest difficulties I faced in manufacturing was link backlash caused by loose gear fits and excess space between the joint shafts and their set screws when the arm was in motion. I minimized this backlash through careful machining of the set screw holes so the screws sat snug against each shaft, shaft collar, and gear. Shaft collars and link caps were held together with screws threaded into heat-set inserts installed in each link with a soldering iron.</p>
+    <p>The strength of each link was analyzed through FEA on the CAD assembly, then validated through a series of deflection and payload capacity tests.</p>
+    <div class="gallery justify">
+      <img src="../images/robotic-arm/9f0d21f0b87e050d0b2276c5a72fbbe7.jpg" alt="Hardware laid out for assembly" loading="lazy">
+      <img src="../images/robotic-arm/5270b87814e685c4359a41cf933da273.jpg" alt="Printed herringbone gears" loading="lazy">
+      <img src="../images/robotic-arm/ac0b4fb1999c0a6150097541e6cbce17.jpg" alt="Assembled joint with shaft collar" loading="lazy">
+      <img src="../images/robotic-arm/90c89226ca48d0f6058553cbaf5dae24.jpg" alt="Gear with aluminum joint shaft" loading="lazy">
+    </div>
+    <div class="gallery justify">
+      <img src="../images/robotic-arm/bf87037d947d4d78a0576f33e4033dcf.jpg" alt="Servo wiring test bench" loading="lazy">
+      <img src="../images/robotic-arm/07095821f731bf4a196fe73984a4597e.jpg" alt="Clamping a link for a deflection test" loading="lazy">
+      <img src="../images/robotic-arm/7c1a0bc84f2e83d66efad2067155b096.jpg" alt="Link payload test" loading="lazy">
+      <img src="../images/robotic-arm/67018c6ada6964954ee89230cff7e5bc.jpg" alt="Drilling set screw holes on the drill press" loading="lazy">
+      <img src="../images/robotic-arm/e963d82e43f0e57b01d12f034aedb5a7.jpg" alt="Arm under test on a stand" loading="lazy">
+    </div>
+    <div class="gallery justify">
+      <video data-ratio="0.5625" style="aspect-ratio:1080/1920" src="../images/Robotic%20Arm/B%20Moving%20MOV.MOV" autoplay muted loop playsinline aria-label="Link B moving"></video>
+      <video data-ratio="1.7778" style="aspect-ratio:16/9" src="../images/Robotic%20Arm/Base%20Arm%20Moving.mp4" autoplay muted loop playsinline aria-label="Base and arm moving"></video>
+    </div>
+  </section>
+
+  <section class="case-section">
+    <p class="eyebrow">07 / FINAL PRODUCT</p>
+    <p>The total assembly weighed 3.0 kg with total development costs of $3,794, meeting at least the marginal goals for 10 of the lab's 12 target specifications. Documentation for the product's design, manufacturing, assembly, and programming was created for future use in Virginia Tech's HDSRL Lab and its research in collaborative quadrupedal loco-manipulation.</p>
+    <div class="gallery justify">
+      <img class="photo" src="../images/robotic-arm/abf5b928bf2fc2e2686e3df851639a66.jpg" alt="Final robotic arm CAD" loading="lazy">
+      <img src="../images/robotic-arm/ba6c514c118f056b45ff0b2cd6c0c934.jpg" alt="Robotic arm mounted on the quadruped" loading="lazy">
+      <img src="../images/robotic-arm/8a086d609179bf649069ebbd1cc06ae3.jpg" alt="Quadruped standing with the robotic arm mounted on its back" loading="lazy">
+    </div>
+    <div class="gallery justify" data-fill>
+      <video data-ratio="1.7778" style="aspect-ratio:16/9" src="../images/Robotic%20Arm/IMG_7318.MOV" controls playsinline preload="metadata" aria-label="Robotic arm demonstration on the quadruped"></video>
+      <video data-ratio="1.7778" style="aspect-ratio:16/9" src="../images/Robotic%20Arm/Senior%20Design%20Video.MOV" controls playsinline preload="metadata" aria-label="Senior design project video"></video>
+    </div>
+    <div class="gallery justify" data-fill>
+      <img src="../images/robotic-arm/bc18371426731ef951fa01c06f2da5ab.jpg" alt="Senior design poster: Dexterous Robotic Arm for Quadrupedal Loco-Manipulation" loading="lazy">
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer wrap"><span>© 2026 THOMAS CORCORAN</span><div><a href="../work.html">ALL WORK ↗</a><a href="mailto:tcorc@alumni.stanford.edu">EMAIL ↗</a></div></footer>
+</body>
+</html>

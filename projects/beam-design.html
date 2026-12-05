@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Force Linearity — Thomas Corcoran</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+  <script src="../js/main.js" defer></script>
+</head>
+<body data-root="../">
+<header class="site-header">
+  <a class="wordmark" href="../index.html">THOMAS CORCORAN</a>
+  <nav>
+    <a href="../index.html">HOME</a>
+    <a class="active" href="../work.html">WORK</a>
+    <a href="../documents/CorcoranThomas_Resume.pdf" target="_blank" rel="noreferrer">RESUME ↗</a>
+  </nav>
+</header>
+
+<main class="wrap page case-study">
+  <a class="back-link" href="../work.html">← ALL WORK</a>
+  <p class="eyebrow">ME204 · ADVANCED MECHANICAL SYSTEMS DESIGN</p>
+  <h1>Force Linearity</h1>
+
+  <!-- Final product photos -->
+  <div class="gallery justify case-hero-row" data-max-h="560">
+    <figure><img src="../images/force-linearity/fc49a3eac56e8d7615beca77bcd03129.jpg" alt="Three-point bending beam at zero displacement"><figcaption>0 mm displacement</figcaption></figure>
+    <figure><img src="../images/force-linearity/0b034fcc64574a46380ee4c2367d720a.jpg" alt="Three-point bending beam at 30 mm displacement"><figcaption>30 mm displacement</figcaption></figure>
+  </div>
+
+  <div class="case-meta">
+    <div><p class="eyebrow">TIMELINE</p><p>5 weeks</p></div>
+    <div><p class="eyebrow">PROCESSES</p><p>FBD &amp; Inverse Analysis · FEA · 3D Printing</p></div>
+    <div><p class="eyebrow">MATERIALS</p><p>TPU 95A (Beam) · PLA (Fixture &amp; Column)</p></div>
+  </div>
+
+  <section class="case-section">
+    <p class="eyebrow">01 / PROJECT DESCRIPTION</p>
+    <p>For the first project in ME204, students were tasked with designing a mechanical structure that achieves a linear load–displacement relationship while minimizing mass. Each design had to fit within a 0.15 m tall, 0.15 m diameter cylindrical volume between the two platens of a hydraulic press, which then compresses the design to a final height of 0.12 m (Δh = −0.03 m). Designs could not break, had to produce repeatable results over several trials, and had to have all components custom manufactured using materials accessible in campus makerspaces (no catalog components). The desired force–displacement relationship was 3.34 N/mm, or 100 N at 0.03 m of displacement.</p>
+    <p><a class="text-link doc-link" href="../documents/ME204_Project1_Description.pdf" target="_blank" rel="noreferrer">PROJECT BRIEF (PDF) <span>↗</span></a></p>
+  </section>
+
+  <section class="case-section drawings rounded center-captions">
+    <p class="eyebrow">02 / CONCEPT GENERATION</p>
+    <p>My design process began with researching existing solutions to similar problems, then brainstorming and sketching several unique concepts that fit the geometry. After some brief deformation and FBD analysis, I narrowed in on a simple three-point bending beam concept as the design to move forward with.</p>
+    <div class="gallery justify">
+      <figure><img src="../images/force-linearity/458c2789438b17197a0de4268157299f.jpg" alt="Vertical parallel buckling flexure concept" loading="lazy"><figcaption>Vertical Parallel Buckling Flexure</figcaption></figure>
+      <figure><img src="../images/force-linearity/db3d6e4dfa2c8a462d8380b6fca0cc52.jpg" alt="Parallel cantilever flexure concept" loading="lazy"><figcaption>Parallel Cantilever Flexure</figcaption></figure>
+    </div>
+    <div class="gallery justify">
+      <figure><img src="../images/force-linearity/21b0fa8412c326cd5c4f9d527c1c8a87.jpg" alt="Three-point beam with spring concept" loading="lazy"><figcaption>Three-Point Beam w/ Spring</figcaption></figure>
+      <figure><img src="../images/force-linearity/eccfb970993c1c1e0c0fc77c4bb1c869.jpg" alt="Double three-point beams concept" loading="lazy"><figcaption>Double Three-Point Beams</figcaption></figure>
+      <figure><img src="../images/force-linearity/98943f05dbc57e505ee96e9b8f965393.jpg" alt="Simple helical spring concept" loading="lazy"><figcaption>Simple Helical Spring</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="case-section drawings rounded">
+    <p class="eyebrow">03 / FBD ANALYSIS &amp; MATERIAL SELECTION</p>
+    <p>I split the three-point bending beam design into three main components: the beam that bends under the press compression applied at its center, the column that transfers the press's force onto the center of the beam, and the fixture that holds up the beam at its two ends. I performed FBD analysis on all three components to determine expressions for the mass of each in terms of variables like factor of safety, cross-section dimensions, beam length, and material properties.</p>
+    <div class="gallery justify" data-max-h="360">
+      <img src="../images/force-linearity/18083669d62c94a99fcb024f2e4548da.jpg" alt="Overview of the beam, column, and fixture components" loading="lazy">
+    </div>
+    <div class="gallery justify">
+      <img src="../images/force-linearity/3c9bc44c5e360e9d1c6c65c2f7c7ea5e.jpg" alt="FBD 1 — beam" loading="lazy">
+      <img src="../images/force-linearity/6743164305e0752581353a58670411f5.jpg" alt="FBD 2 — column" loading="lazy">
+      <img src="../images/force-linearity/198af54bed444692c94d72e667ef1964.jpg" alt="FBD 3 — fixture" loading="lazy">
+    </div>
+    <p style="margin-top:22px">After inverse analysis, I investigated several potential materials for the main bending beam and plotted their relationships between factor of safety and beam cross-section height, and between factor of safety and mass. The materials I compared were Tough 1500 Resin, Tough 2000 Resin, and Durable Resin (all Formlabs 3D-printed resins), acrylic, and TPU 95A. Due to its high flexural strength, minimal mass–FoS relationship, and large range of physically viable and structurally acceptable beam dimensions, I chose to print the beam out of TPU. Because the fixture and column are subject only to vertical compression, I made those parts out of standard PLA.</p>
+    <div class="gallery justify" data-max-h="440">
+      <figure><img src="../images/force-linearity/4e6b70c1ba0c8097b7816e4f297f8038.jpg" alt="Beam height versus factor of safety" loading="lazy"><figcaption>Beam height vs. FoS</figcaption></figure>
+      <figure><img src="../images/force-linearity/b26f096061b23eefe185dc1a55ef375a.jpg" alt="Beam mass versus factor of safety" loading="lazy"><figcaption>Beam mass vs. FoS</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="case-section drawings rounded center-captions">
+    <p class="eyebrow">04 / CAD &amp; FEA</p>
+    <p>The CAD model progressed from a very rough concept of all three components to a refined model once optimal beam geometry and mass optimization were accounted for. Significant elements of the final design include a center rib connecting the two fixture towers to prevent sliding, two "hooks" on each end of the TPU beam to keep it from slipping off the fixture towers at large displacement, and a clearance fit of the beam through the column with a curved contact so the beam can bend uninterrupted around the column's sides.</p>
+    <div class="gallery justify">
+      <figure><img src="../images/force-linearity/27a16fd9c0f21488cb3f8e4f9626c8a0.jpg" alt="Initial design CAD" loading="lazy"><figcaption>Initial Design</figcaption></figure>
+      <figure><img src="../images/force-linearity/ea449833881bdd5f96875eb9bd1bf69f.jpg" alt="Progressed design CAD" loading="lazy"><figcaption>Progressed Design</figcaption></figure>
+      <figure><img src="../images/force-linearity/987cad393bb1223094d5e0c3cde2a580.jpg" alt="Final design CAD" loading="lazy"><figcaption>Final Design</figcaption></figure>
+    </div>
+    <div class="gallery justify">
+      <img src="../images/force-linearity/local_assemblyFront_InitVersion.jpg" alt="Initial design, front view" loading="lazy">
+      <img src="../images/force-linearity/local_assemblyFront_MiddleVersion.jpg" alt="Progressed design, front view" loading="lazy">
+      <img src="../images/force-linearity/local_assemblyFront.jpg" alt="Final design, front view" loading="lazy">
+    </div>
+    <p style="margin-top:22px">I then performed FEA in SolidWorks on each component of the final design to validate the analytical structural results. In each simulation, the component was fixed at locations representing its contacts, and a total vertical compressive load of 100 N was applied: at the top of each column for the fixture, along the center strip of the beam, and at the beam contact point for the column.</p>
+
+    <h3 class="sub">Fixture</h3>
+    <div class="gallery justify">
+      <figure><img src="../images/force-linearity/415a6e3e6af7a0ff621ea34b81f7e326.jpg" alt="Fixture axial compression FEA" loading="lazy"><figcaption>Axial compression — max stress 2.9 MPa · min FoS 1.31</figcaption></figure>
+      <figure><img src="../images/force-linearity/95d6d6210e8d681a174cff731604f29e.jpg" alt="Fixture buckling FEA" loading="lazy"><figcaption>Buckling (smallest positive mode) — load factor 97.72</figcaption></figure>
+    </div>
+
+    <h3 class="sub">Beam</h3>
+    <div class="gallery justify">
+      <figure><img src="../images/force-linearity/a176c90ae16b8b3086114f05195acef4.jpg" alt="Beam bending stress FEA" loading="lazy"><figcaption>Bending stress — max stress 8.2 MPa · min FoS 1.2</figcaption></figure>
+      <figure><img src="../images/force-linearity/39dafcb4e471922264fe81b0590ae08c.jpg" alt="Beam displacement FEA" loading="lazy"><figcaption>Displacement — max 22 mm</figcaption></figure>
+    </div>
+
+    <h3 class="sub">Column</h3>
+    <div class="gallery justify" data-max-h="440">
+      <figure><img src="../images/force-linearity/b302f2991f0290ca16213b378c75b068.jpg" alt="Column axial compression FEA" loading="lazy"><figcaption>Axial compression — max stress 16 MPa · min FoS 3.1</figcaption></figure>
+      <figure><img src="../images/force-linearity/c8128035855bf46934898b35e68cd842.jpg" alt="Column buckling FEA" loading="lazy"><figcaption>Buckling (smallest positive mode) — load factor 28.7</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="case-section drawings rounded">
+    <p class="eyebrow">05 / TESTING &amp; FINAL PRODUCT</p>
+    <div class="gallery justify" data-fill>
+      <video data-ratio="1.7778" style="aspect-ratio:16/9" src="../images/ME204_%20Advanced%20Mechanical%20Systems%20Design/Project%201/Project_1_Video.mp4" controls playsinline preload="metadata" aria-label="Testing the beam in the hydraulic press"></video>
+      <img src="../images/force-linearity/c2e7163a2ff45430b5badf171c27f9bb.jpg" alt="Measured force versus displacement compared with the desired line" loading="lazy">
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer wrap"><span>© 2026 THOMAS CORCORAN</span><div><a href="../work.html">ALL WORK ↗</a><a href="mailto:tcorc@alumni.stanford.edu">EMAIL ↗</a></div></footer>
+</body>
+</html>

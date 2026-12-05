@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maximum System Impulse — Thomas Corcoran</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+  <script src="../js/main.js" defer></script>
+</head>
+<body data-root="../">
+<header class="site-header">
+  <a class="wordmark" href="../index.html">THOMAS CORCORAN</a>
+  <nav>
+    <a href="../index.html">HOME</a>
+    <a class="active" href="../work.html">WORK</a>
+    <a href="../documents/CorcoranThomas_Resume.pdf" target="_blank" rel="noreferrer">RESUME ↗</a>
+  </nav>
+</header>
+
+<main class="wrap page case-study">
+  <a class="back-link" href="../work.html">← ALL WORK</a>
+  <p class="eyebrow">ME204 · ADVANCED MECHANICAL SYSTEMS DESIGN</p>
+  <h1>Maximum System Impulse</h1>
+
+  <!-- Final product photos -->
+  <div class="gallery justify case-hero-row" data-max-h="560">
+    <img src="../images/impulse/local_finalFront.jpg" alt="Rack and pinion gear train, front view">
+    <img src="../images/impulse/local_finalSide.jpg" alt="Rack and pinion gear train, side view">
+  </div>
+
+  <div class="case-meta">
+    <div><p class="eyebrow">TIMELINE</p><p>5 weeks</p></div>
+    <div><p class="eyebrow">PROCESSES</p><p>Motor Characterization · Gear Train Design · FBD &amp; Shaft Analysis · 3D Printing</p></div>
+    <div><p class="eyebrow">MATERIALS</p><p>3D-Printed Gears &amp; Rack · 1/4" Steel D-Shafts · Tamiya DC Motor</p></div>
+  </div>
+
+  <section class="case-section">
+    <p class="eyebrow">01 / PROJECT DESCRIPTION</p>
+    <p>The second ME204 project tasked students with designing a mechanism to maximize the impulse applied to a hydraulic press platen while minimizing mass. Each design had to fit within a 0.15 m tall, 0.30 m diameter cylindrical volume between the two platens of a hydraulic press, which then move apart at a constant 0.0033 m/s. The impulse lasts 30 seconds, until the platens reach a distance of 0.25 m apart (Δh = 0.10 m). The only source of mechanical power in each design could be a Tamiya DC motor, standardized and provided to each student.</p>
+    <p><a class="text-link doc-link" href="../documents/ME204_Project2_Description.pdf" target="_blank" rel="noreferrer">PROJECT BRIEF (PDF) <span>↗</span></a></p>
+  </section>
+
+  <section class="case-section drawings rounded center-captions">
+    <p class="eyebrow">02 / CONCEPT GENERATION</p>
+    <p>The design process began with researching existing solutions to similar problems, then brainstorming and sketching several unique concepts that fit the geometry. The design I continued with for further analysis was a rack and pinion driven by a series of compound gears.</p>
+    <div class="gallery justify">
+      <figure><img src="../images/impulse/ed0b9c8423d41186b013f82409854fe8.jpg" alt="Dual rack and pinion concept" loading="lazy"><figcaption>Dual Rack &amp; Pinion</figcaption></figure>
+      <figure><img src="../images/impulse/919bd540cae1cedeccf61e767835d3a5.jpg" alt="Single rack and pinion concept" loading="lazy"><figcaption>Single Rack &amp; Pinion</figcaption></figure>
+      <figure><img src="../images/impulse/bc6b37bef73f6476a951080568bcd21e.jpg" alt="Scissor lift concept" loading="lazy"><figcaption>Scissor Lift</figcaption></figure>
+      <figure><img src="../images/impulse/5f61224e9d1e6160114daca0271455e6.jpg" alt="Capstan pulley concept" loading="lazy"><figcaption>Capstan Pulley</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="case-section drawings rounded">
+    <p class="eyebrow">03 / MOTOR CHARACTERIZATION &amp; SET-POINT ANALYSIS</p>
+    <p>I started the analysis by characterizing the Tamiya DC motor to determine the optimal set-point for the gear train design and the theoretical maximum input/output power. Using fundamental motor equations and testing the motor at several states, I determined a motor resistance of R = 0.8 Ω and a motor constant of k = 0.00237 V·s/rad. I then plotted the torque–speed and power–speed curves at several applied voltages.</p>
+    <p>The red horizontal line represents the motor torque that would break the supplied spring pin transferring motor shaft torque to the first gear. The green horizontal lines represent a 1.5 factor of safety for that spring pin.</p>
+    <p>I chose an applied voltage of 4 V to maximize power while maintaining a 1.5 factor of safety for the spring pin, gear teeth, and shafts, as validated in later calculations. Other limiting factors included thermal constraints from the maximum motor current over 30 s, and geometric constraints from the total gear ratio needed to slow the rack's no-load speed to 0.0066 m/s.</p>
+    <div class="gallery justify" data-max-h="460">
+      <figure><img src="../images/impulse/95d6eafe98201b85dbb71261827e5652.jpg" alt="Motor torque-speed and power-speed curves" loading="lazy"><figcaption>Motor torque–speed and power–speed curves</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="case-section drawings rounded">
+    <p class="eyebrow">04 / TRANSMISSION RATIO &amp; EFFICIENCY</p>
+    <p>The system geometry and speed/torque relationships are shown below, including the direction each gear must spin to lift the rack and how torque is transferred between them. Using the radii of each compound gear, the initial motor speed, the given 400:1 gearbox, and the pinion radius, I derived an expression for the rack's linear velocity in terms of the input motor speed and the required gear ratio. Similarly, I determined the expected output torque on the pinion from that gear ratio and the expected gear efficiencies.</p>
+    <div class="split equations">
+      <div class="gallery fit-one"><img src="../images/impulse/aa9eb4725f91a96d3ee4c416ebc4468e.jpg" alt="Gear train geometry with speeds and torques" loading="lazy"></div>
+      <div class="eq-stack">
+        <div class="gallery fit-one"><img src="../images/impulse/71454a10ddc4a2247dede0cb9373c37e.jpg" alt="Transmission ratio equations" loading="lazy"></div>
+        <div class="gallery fit-one"><img src="../images/impulse/4ff36de42b2bbdca4ff0c26cb1f487b3.jpg" alt="Transmission efficiency equations" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-section drawings rounded">
+    <p class="eyebrow">05 / FBD ANALYSIS</p>
+    <p>Starting from the motor torque at the maximum power set-point and an applied voltage of 4 V, I analyzed the FBD of each gear to determine the maximum static force on the gear teeth and on each gear combination's shaft. These were critical for decisions about gear geometry, gear material, shaft geometry, shaft material, and for validating the 4 V operating point.</p>
+    <div class="gallery justify">
+      <figure><img src="../images/impulse/7c77503c2c6fc5d21f21cfd833eaba43.jpg" alt="Motor gear FBD" loading="lazy"><figcaption>Motor Gear</figcaption></figure>
+      <figure><img src="../images/impulse/7e8db756c6f683bd6829eca8cc5c756c.jpg" alt="Gear combo 1 FBD" loading="lazy"><figcaption>Gear Combo 1</figcaption></figure>
+      <figure><img src="../images/impulse/05fade6ed834d279697bd802ba7f2501.jpg" alt="Gear combo 2 FBD" loading="lazy"><figcaption>Gear Combo 2</figcaption></figure>
+      <figure><img src="../images/impulse/e49be7b10bdfa89f6c2e5fb5876396d6.jpg" alt="Rack and pinion FBD" loading="lazy"><figcaption>Rack &amp; Pinion</figcaption></figure>
+    </div>
+    <p style="margin-top:22px">Using the shaft forces, I analyzed the FBD of each gear shaft to ensure the bending stress on each shaft was within feasible limits. I was constrained to 0.25" diameter steel D-shafts due to inventory at an on-campus makerspace, so I adjusted gear geometry based on the calculated factor of safety for each force instead of altering the shaft geometry.</p>
+    <div class="gallery justify" data-max-h="440">
+      <figure><img src="../images/impulse/faac060c5df4e2d4186e74039b758162.jpg" alt="Shaft forces on gears" loading="lazy"><figcaption>Shaft forces on gears</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="case-section drawings rounded">
+    <p class="eyebrow">06 / TESTING &amp; FINAL PRODUCT</p>
+    <div class="gallery justify" data-fill>
+      <video data-ratio="1.7778" style="aspect-ratio:16/9" src="../images/ME204_%20Advanced%20Mechanical%20Systems%20Design/Project%202/Project_2_Video.mp4" controls playsinline preload="metadata" aria-label="Testing in the hydraulic press"></video>
+      <img src="../images/impulse/f65680ca7d4fc43f7a57c72e6872a869.jpg" alt="Measured force versus displacement during testing" loading="lazy">
+    </div>
+    <div class="gallery justify" data-fill>
+      <video data-ratio="0.5625" style="aspect-ratio:1080/1920" src="../images/ME204_%20Advanced%20Mechanical%20Systems%20Design/Project%202/finalTesting_Front.mov" autoplay muted loop playsinline aria-label="Final test of the gear train"></video>
+      <img class="photo" src="../images/impulse/local_awardProject2.jpg" alt="Receiving an award for the project" loading="lazy">
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer wrap"><span>© 2026 THOMAS CORCORAN</span><div><a href="../work.html">ALL WORK ↗</a><a href="mailto:tcorc@alumni.stanford.edu">EMAIL ↗</a></div></footer>
+</body>
+</html>
