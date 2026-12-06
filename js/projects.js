@@ -56,9 +56,8 @@ window.PROJECTS = [
     tags: 'FEA · Structural Testing',
     course: 'ME204 · Advanced Mechanical Systems Design',
     type: 'school',
-    image: 'images/force-linearity/fc49a3eac56e8d7615beca77bcd03129.jpg',
-    tone: 'dark',
-    position: 'center 66%',
+    image: 'images/force-linearity/a176c90ae16b8b3086114f05195acef4.jpg',
+    position: '10% center',
     featured: false
   },
   {

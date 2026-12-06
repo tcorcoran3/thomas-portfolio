@@ -415,3 +415,41 @@
 /* GE Vernova SVG logo: transparent wordmark, so no blending or scaling needed */
 .ge-logo.image-logo{padding:0}
 .ge-logo .company-logo-image{mix-blend-mode:normal;transform:none;max-height:none;width:100%;height:auto}
+
+/* Phones: the photo stacks above the bio, so give it its own 4:5 shape
+   (a stretched grid item ignores aspect-ratio, which collapsed it to 0 height) */
+@media(max-width:700px){.about{align-items:start}.portrait{align-self:start;width:100%;aspect-ratio:4/5}}
+
+/* Home: Skills section, grouped like the resume */
+.education{padding-bottom:30px}
+.skills{padding-top:10px;padding-bottom:70px}
+.skill-list{display:flex;flex-direction:column;gap:18px;margin-top:22px}
+.skill-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:start;padding-bottom:18px;border-bottom:1px solid #e3e6ea}
+.skill-row:last-child{border-bottom:0;padding-bottom:0}
+.skill-label{font:500 11px 'DM Mono',monospace;letter-spacing:.08em;color:#151515;margin:7px 0 0}
+.skill-tags{display:flex;flex-wrap:wrap;gap:8px}
+.skill-tags span{font-size:14px;line-height:1.2;color:#333;border:1px solid #bcdbe7;border-radius:30px;padding:6px 12px;background:#fff}
+@media(max-width:700px){.skill-row{grid-template-columns:1fr;gap:10px}.skill-label{margin:0}.skill-tags span{font-size:13px}}
+
+/* Skill proficiency dots + legend */
+.skill-tags span{display:inline-flex;align-items:center;gap:9px}
+.dots{display:inline-flex;gap:3px;font-style:normal}
+.dots b{width:6px;height:6px;border-radius:50%;background:#d5e6ed;display:block}
+.dots b.on{background:var(--accent)}
+.skill-legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font:11px 'DM Mono',monospace;letter-spacing:.06em;color:#666;text-transform:uppercase}
+.legend-item{display:inline-flex;align-items:center;gap:8px}
+
+/* Proficiency colors: blue (1, Beginner) → purple (5, Expert) */
+[data-level="1"]{--lvl:#2f80d8}
+[data-level="2"]{--lvl:#4a6ed2}
+[data-level="3"]{--lvl:#615ccb}
+[data-level="4"]{--lvl:#764bc4}
+[data-level="5"]{--lvl:#8a3abd}
+.dots b.on{background:var(--lvl,var(--accent))}
+.skill-tags span[data-level]{border-color:color-mix(in srgb,var(--lvl) 35%,#fff)}
+.skills-head{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap}
+.skills-head>.eyebrow{margin:0}
+.skills-head .skill-legend{margin-top:0;justify-content:flex-end}
+@media(max-width:700px){.skills-head .skill-legend{justify-content:flex-start}}
+.legend-arrow{color:#999;font-family:Inter,sans-serif;letter-spacing:0}
+.skill-legend{gap:8px 12px}

@@ -1,6 +1,17 @@
 document.addEventListener('DOMContentLoaded', () => {
   const root = document.body.dataset.root || '';
 
+  /* ---------- Clean addresses: hide "index.html" in the address bar (live site only) ---------- */
+  // Previewing from local files still uses index.html, because a bare folder link would open a file listing.
+  if (location.protocol.startsWith('http')) {
+    document.querySelectorAll('a[href$="index.html"]').forEach(a => {
+      a.setAttribute('href', a.getAttribute('href').replace(/index\.html$/, '') || './');
+    });
+    if (/\/index\.html$/.test(location.pathname)) {
+      history.replaceState(null, '', location.pathname.replace(/index\.html$/, '') + location.search + location.hash);
+    }
+  }
+
   /* ---------- Build project cards from js/projects.js ---------- */
   const card = (p, i) => {
     const src = p.image ? `${root}${encodeURI(p.image)}` : '';
@@ -125,6 +136,19 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.appendChild(box);
     requestAnimationFrame(() => box.classList.add('open'));
   }));
+
+  /* ---------- Skill proficiency dots (data-level 1–5) ---------- */
+  const levelNames = ['', 'Beginner', 'Novice', 'Proficient', 'Advanced', 'Expert'];
+  document.querySelectorAll('.skill-tags [data-level], .skill-legend [data-level]').forEach(el => {
+    const lvl = Math.max(0, Math.min(5, parseInt(el.dataset.level, 10) || 0));
+    const dots = document.createElement('i');
+    dots.className = 'dots';
+    dots.setAttribute('aria-hidden', 'true');
+    dots.innerHTML = Array.from({ length: 5 }, (_, k) => `<b${k < lvl ? ' class="on"' : ''}></b>`).join('');
+    // Legend: dots before the label, except the last item ("Expert"), which puts them after
+    if (el.classList.contains('legend-item') && !el.classList.contains('legend-end')) el.prepend(dots); else el.append(dots);
+    if (!el.classList.contains('legend-item')) el.title = `${el.textContent} — ${levelNames[lvl] || ''}`;
+  });
 
   /* ---------- Reveal on scroll ---------- */
   const items = document.querySelectorAll('.work-grid .project-card, .case-section, .timeline-item');
