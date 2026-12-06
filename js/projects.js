@@ -14,6 +14,7 @@ window.PROJECTS = [
   {
     slug: 'longboard',
     title: 'Longboard Trucks',
+    summary: 'Designed, cast, machined, and assembled a complete longboard (aluminum trucks, steel axles and kingpins, and a laminated birch deck) in 7 weeks for about $100 in parts.',
     tags: 'Mechanical Design · Machining',
     course: 'ME203 · Design and Manufacturing',
     type: 'school',
@@ -23,6 +24,7 @@ window.PROJECTS = [
   {
     slug: 'ping-pong-paddle',
     title: 'Ping Pong Paddles',
+    summary: 'Designed and CNC-milled a contrasting pair of ping pong paddles with aluminum and brass handles joined by press-fit dowels of the opposite metal.',
     tags: 'CAD / CAM · CNC Machining',
     course: 'ME318 · Computer Aided Product Creation',
     type: 'school',
@@ -33,6 +35,7 @@ window.PROJECTS = [
   {
     slug: 'whistle',
     title: 'Piano Whistle',
+    summary: 'A working whistle machined entirely from 6061 aluminum, shaped like a grand piano from La La Land, that only sounds when its magnetic lid is closed.',
     tags: 'Product Design · Prototyping',
     course: 'ME318 · Computer Aided Product Creation',
     type: 'school',
@@ -43,6 +46,7 @@ window.PROJECTS = [
   {
     slug: 'gear-transmission',
     title: 'Maximum System Impulse',
+    summary: 'A lightweight, motor-driven gear train and rack mechanism that maximizes the impulse a single small DC motor can apply to a hydraulic press platen.',
     tags: 'Gear Train Design · Mechanical Systems',
     course: 'ME204 · Advanced Mechanical Systems Design',
     type: 'school',
@@ -53,6 +57,7 @@ window.PROJECTS = [
   {
     slug: 'beam-design',
     title: 'Force Linearity',
+    summary: 'A lightweight 3D-printed TPU beam structure designed through FBD analysis and FEA to give a linear 3.34 N/mm load–displacement response under a hydraulic press.',
     tags: 'FEA · Structural Testing',
     course: 'ME204 · Advanced Mechanical Systems Design',
     type: 'school',
@@ -63,6 +68,7 @@ window.PROJECTS = [
   {
     slug: 'bike-turn-signal',
     title: 'Wireless Bicycle Turn Signal',
+    summary: 'A custom 4-layer PCB turn signal for bicycles, designed in KiCAD, reflow-assembled, and programmed to show Bluetooth-controlled arrow patterns while logging GPS and accelerometer data.',
     tags: 'PCB Design · Embedded Systems',
     course: 'EE256 · Board Level Design',
     type: 'school',
@@ -72,6 +78,7 @@ window.PROJECTS = [
   {
     slug: 'silver-pendant',
     title: 'Silver Pendant',
+    summary: 'Designed, cast, and finished two silver pendants (a hibiscus flower and a monstera leaf) through every step of the lost-wax casting process.',
     tags: 'Vacuum Casting · Jewelry',
     course: 'ME248 · Silver Pendant Project',
     type: 'personal',
@@ -82,6 +89,7 @@ window.PROJECTS = [
   {
     slug: 'ceramics',
     title: 'Ceramics',
+    summary: 'Wheel-thrown bowls, plates, cups, and planters, made for fun.',
     tags: 'Wheel Throwing · Glazing',
     course: 'Personal Project',
     type: 'personal',
@@ -92,6 +100,7 @@ window.PROJECTS = [
   {
     slug: 'robotic-arm',
     title: 'Robotic Arm',
+    summary: "Led a seven-person team to design, build, and test a 3.0 kg robotic arm for a quadruped research robot, meeting 10 of the lab's 12 target specifications on a $4,000 budget.",
     tags: 'Robotics · Mechanical Design',
     course: 'Virginia Tech · Senior Design',
     type: 'school',
@@ -101,6 +110,7 @@ window.PROJECTS = [
   {
     slug: 'me218a',
     title: 'ME218 Series Projects',
+    summary: "Three team mechatronics projects across Stanford's Smart Product Design series: a bottle cleaner, an ACORN-launching robot, and an RF-controlled boat.",
     tags: 'Mechatronics · Smart Product Design',
     course: 'ME218 A / B / C · Smart Product Design',
     type: 'school',
@@ -111,6 +121,7 @@ window.PROJECTS = [
   {
     slug: 'rocket-lander-rl',
     title: 'Rocket Lander RL',
+    summary: 'A PyGame rocket-landing simulator and 20-person user study comparing human, human-robot blended, and deep Q-learning control.',
     tags: 'Reinforcement Learning · Controls',
     course: 'Human-Robot Interaction',
     type: 'school',

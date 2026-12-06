@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const img = p.image ? `<img src="${src}" alt="${p.title}" loading="lazy"${pos}>` : '';
     return `
       <a class="project-card${p.image ? '' : ' missing-image'}" href="${root}projects/${p.slug}.html" data-type="${p.type}">
-        <div class="project-image${p.tone === 'dark' ? ' tone-dark' : ''}">${img}<span>${String(i + 1).padStart(2, '0')}</span></div>
+        <div class="project-image${p.tone === 'dark' ? ' tone-dark' : ''}">${img}<span>${String(i + 1).padStart(2, '0')}</span>${p.summary ? `<p class="card-summary">${p.summary}</p>` : ''}</div>
         <h2>${p.title}</h2>
         <p>${p.tags}</p>
         ${p.course ? `<p class="course">${p.course}</p>` : ''}
@@ -34,6 +34,27 @@ document.addEventListener('DOMContentLoaded', () => {
       : projects;
     el.innerHTML = list.map(card).join('');
   });
+
+  /* ---------- Previous / next project buttons (project pages) ---------- */
+  const caseStudy = document.querySelector('main.case-study');
+  if (caseStudy && projects.length) {
+    const slug = location.pathname.split('/').pop().replace(/\.html$/, '');
+    const i = projects.findIndex(p => p.slug === slug);
+    if (i > -1) {
+      const prev = projects[(i - 1 + projects.length) % projects.length];
+      const next = projects[(i + 1) % projects.length];
+      const makeNav = extra => {
+        const nav = document.createElement('nav');
+        nav.className = `project-nav${extra}`;
+        nav.setAttribute('aria-label', 'More projects');
+        nav.innerHTML = `
+          <a class="pn-prev" href="${prev.slug}.html"><span class="eyebrow">← PREVIOUS PROJECT</span><strong>${prev.title}</strong></a>
+          <a class="pn-next" href="${next.slug}.html"><span class="eyebrow">NEXT PROJECT →</span><strong>${next.title}</strong></a>`;
+        return nav;
+      };
+      caseStudy.appendChild(makeNav(''));
+    }
+  }
 
   /* ---------- Home carousel arrows ---------- */
   const track = document.querySelector('.carousel-track');

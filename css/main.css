@@ -453,3 +453,41 @@
 @media(max-width:700px){.skills-head .skill-legend{justify-content:flex-start}}
 .legend-arrow{color:#999;font-family:Inter,sans-serif;letter-spacing:0}
 .skill-legend{gap:8px 12px}
+
+/* One-line project summary under the title */
+.page.case-study h1{margin-bottom:10px}
+.case-study .summary{font-size:19px;line-height:1.5;color:#333;margin:0 0 24px;max-width:none}
+
+/* Previous / next project buttons */
+.project-nav{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:44px;padding-top:26px;border-top:1px solid #d6e3e8}
+.project-nav a{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border:1px solid #d6e3e8;border-radius:12px;color:#151515;text-decoration:none;transition:border-color .2s,transform .2s}
+.project-nav a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.project-nav .eyebrow{margin:0;color:var(--accent)}
+.project-nav strong{font-size:18px;font-weight:600}
+.project-nav .pn-next{text-align:right;align-items:flex-end}
+@media(max-width:560px){.project-nav{grid-template-columns:1fr}.project-nav .pn-next{text-align:left;align-items:flex-start}}
+/* Compact prev/next buttons at each side */
+.project-nav{display:flex;justify-content:space-between;gap:14px}
+.project-nav a{flex:0 1 auto;max-width:300px;padding:12px 16px;gap:4px}
+.project-nav strong{font-size:16px}
+@media(max-width:560px){.project-nav{flex-direction:column}.project-nav a{max-width:none}}
+
+/* ===== Display font for headings (Rubik: softened corners) ===== */
+.page h1,.page.case-study h1,.project-card h2,.timeline-copy h2,.timeline-item h2,.case-section h3.sub,.spec-card h3,.project-nav strong{font-family:Rubik,Inter,Arial,sans-serif}
+.page h1,.page.case-study h1{letter-spacing:-.035em}
+.project-card h2,.timeline-copy h2,.timeline-item h2{letter-spacing:-.02em}
+
+/* ===== Project card hover: show the one-line summary over the image ===== */
+.project-image .card-summary{position:absolute;inset:auto 0 0 0;z-index:3;margin:0;padding:40px 18px 16px;font-size:14px;line-height:1.45;color:#fff;
+  background:linear-gradient(to top,rgba(10,20,28,.88) 0%,rgba(10,20,28,.7) 55%,rgba(10,20,28,0) 100%);
+  opacity:0;transform:translateY(10px);transition:opacity .25s ease,transform .25s ease;pointer-events:none}
+.project-image img{transition:transform .5s ease}
+.project-card:hover .card-summary,.project-card:focus-visible .card-summary{opacity:1;transform:none}
+.project-card:hover .project-image img{transform:scale(1.04)}
+/* Touch screens can't hover, so leave the summary off there */
+@media(hover:none){.project-image .card-summary{display:none}.project-card:hover .project-image img{transform:none}}
+.page h1,.page.case-study h1{font-weight:500;letter-spacing:-.02em}
+.project-card h2,.timeline-copy h2,.timeline-item h2,.case-section h3.sub,.spec-card h3,.project-nav strong{font-weight:500;letter-spacing:-.01em}
+/* Work page title: 25% smaller */
+.page h1.work-title{font-size:clamp(37px,5.1vw,69px)}
+@media(max-width:700px){.page h1.work-title{font-size:clamp(33px,8.25vw,50px)}}
